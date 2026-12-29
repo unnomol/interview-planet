@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+.idea/
+.node-path
+server/data/
+*.sqlite
+*.sqlite-*

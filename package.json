@@ -1,0 +1,43 @@
+{
+  "name": "interview-community",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/runtime.js node_modules/vite/bin/vite.js --host 127.0.0.1",
+    "start": "node scripts/runtime.js server/index.js",
+    "test": "node scripts/runtime.js --test server/auth.test.js server/community.test.js scripts/legacy.test.js",
+    "type-check": "vue-tsc --noEmit",
+    "build": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build",
+    "preview": "node scripts/runtime.js node_modules/vite/bin/vite.js preview --host 127.0.0.1",
+    "lint": "eslint .",
+    "format": "prettier --write src server/*.js scripts/*.js *.ts *.js index.html"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.96.0",
+    "@node-rs/argon2": "^2.0.2",
+    "axios": "^1.13.2",
+    "cookie": "^1.0.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.0",
+    "multer": "^2.5.0",
+    "pinia": "^2.3.1",
+    "sharp": "^0.34.5",
+    "vant": "^4.9.22",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^20.19.26",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "^10.6.2",
+    "prettier": "^3.7.4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "~8.50.1",
+    "vite": "^6.4.1",
+    "vue-tsc": "^3.2.1"
+  }
+}
