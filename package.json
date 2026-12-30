@@ -18,13 +18,14 @@
   "scripts": {
     "dev": "node scripts/runtime.js node_modules/vite/bin/vite.js --host 127.0.0.1",
     "start": "node scripts/runtime.js server/index.js",
-    "test": "node scripts/runtime.js --test server/auth.test.js server/community.test.js scripts/legacy.test.js scripts/demo.test.js",
+    "test": "node scripts/runtime.js --test server/auth.test.js server/community.test.js scripts/legacy.test.js scripts/demo.test.js scripts/library.test.js",
     "type-check": "vue-tsc --noEmit",
     "build": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build",
     "build:pages": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build --mode pages",
     "preview:pages": "node scripts/runtime.js node_modules/vite/bin/vite.js preview --mode pages --host 127.0.0.1",
     "preview": "node scripts/runtime.js node_modules/vite/bin/vite.js preview --host 127.0.0.1",
     "lint": "eslint .",
+    "import:articles": "node scripts/runtime.js scripts/import-articles.js",
     "format": "prettier --write src server/*.js scripts/*.js *.ts *.js index.html"
   },
   "dependencies": {

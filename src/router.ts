@@ -30,6 +30,18 @@ const router = createRouter({
       meta: { title: '面经详情' },
     },
     {
+      path: '/library',
+      name: 'library',
+      component: () => import('./views/LibraryView.vue'),
+      meta: { title: '面经库' },
+    },
+    {
+      path: '/library/:id',
+      name: 'library-detail',
+      component: () => import('./views/LibraryDetailView.vue'),
+      meta: { title: '面经详情' },
+    },
+    {
       path: '/me',
       component: () => import('./views/ProfileView.vue'),
       meta: { requiresLogin: true },

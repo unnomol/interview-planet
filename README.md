@@ -9,7 +9,7 @@
 
 ## 在线演示
 
-[打开面试星球演示版](https://unnomol.github.io/interview-planet/) · [查看示例面经](https://unnomol.github.io/interview-planet/#/interview/1)
+[打开面试星球演示版](https://unnomol.github.io/interview-planet/) · [查看示例面经](https://unnomol.github.io/interview-planet/#/interview/1) · [浏览面经库](https://unnomol.github.io/interview-planet/#/library)
 
 [注册体验账号](https://unnomol.github.io/interview-planet/#/register) · [登录演示版](https://unnomol.github.io/interview-planet/#/login)
 
@@ -22,6 +22,7 @@
 ## 功能
 
 - 广场支持关键词搜索、岗位和招聘类型筛选，以及推荐、最新、热门排序。
+- 面经库收录从传智教育面经接口导入的完整面经，支持全文搜索、排序和分页浏览。导入内容只读，与社区帖子分开。
 - 注册、登录与会话保持。密码使用 Argon2id 加盐哈希，登录状态默认保留 7 天。
 - 登录后可发布带封面的面经，仅作者可删除自己的帖子。删除会同时清理该帖的封面和所有用户的收藏、喜欢记录。
 - 可收藏或喜欢任意面经；个人主页按我的面经、我的收藏和我的喜欢分别展示。
@@ -64,12 +65,12 @@ npm start
 
 ## 配置
 
-| 环境变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| `PORT` | `3000` | `npm start` 启动的独立服务监听端口 |
-| `HOST` | `127.0.0.1` | `npm start` 的监听地址；容器或云平台中设为 `0.0.0.0` |
-| `PLANET_DB` | `server/data/planet.sqlite` | SQLite 数据库文件路径。上传文件保存在数据库文件同级的 `uploads/` 目录 |
-| `PLANET_ORIGIN` | 未设置 | 站点对外访问的完整来源，例如 `https://example.com`（末尾不加斜杠）。用于请求来源校验；以 `https://` 开头时，会话 Cookie 会启用 `Secure` |
+| 环境变量        | 默认值                      | 说明                                                                                                                                    |
+| --------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`          | `3000`                      | `npm start` 启动的独立服务监听端口                                                                                                      |
+| `HOST`          | `127.0.0.1`                 | `npm start` 的监听地址；容器或云平台中设为 `0.0.0.0`                                                                                    |
+| `PLANET_DB`     | `server/data/planet.sqlite` | SQLite 数据库文件路径。上传文件保存在数据库文件同级的 `uploads/` 目录                                                                   |
+| `PLANET_ORIGIN` | 未设置                      | 站点对外访问的完整来源，例如 `https://example.com`（末尾不加斜杠）。用于请求来源校验；以 `https://` 开头时，会话 Cookie 会启用 `Secure` |
 
 项目不会自动读取 `.env` 文件，请通过 shell、进程管理器或容器注入环境变量。独立服务默认监听 `127.0.0.1`，由 `HOST` 控制；部署到服务器时，可先执行 `npm ci && npm run build`，再运行 `npm start`，并在同机配置 Nginx、Caddy 等反向代理提供 HTTPS，同时设置 `PLANET_ORIGIN`。也可以使用下方 Docker 方式部署。不要将 `server/data/` 或数据库文件暴露到 Web。
 
@@ -90,22 +91,37 @@ docker run -d --name interview-planet \
 
 ## 可用命令
 
-| 命令 | 作用 |
-| --- | --- |
-| `npm run dev` | 启动开发服务器，同时提供页面和 `/api` |
-| `npm run build` | 执行类型检查，并把前端静态文件构建到 `dist/` |
-| `npm run build:pages` | 单独构建 GitHub Pages 演示版至 `dist-pages/`，不改动完整版的 `dist/` |
-| `npm run preview:pages` | 预览刚构建的静态演示版，默认地址为 `http://127.0.0.1:4173/interview-planet/` |
-| `npm start` | 运行独立的 Express 服务，需先构建 |
-| `npm run preview` | 通过 Vite 预览构建产物及后端接口 |
-| `npm test` | 使用内存数据库和独立临时目录验证账号升级、帖子、图片、互动、重启持久化及旧版预览恢复 |
-| `npm run lint` | 检查代码规范 |
-| `npm run type-check` | 检查 TypeScript 和 Vue 模板类型 |
-| `npm run format` | 使用 Prettier 格式化代码 |
+| 命令                      | 作用                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run dev`             | 启动开发服务器，同时提供页面和 `/api`                                                                  |
+| `npm run build`           | 执行类型检查，并把前端静态文件构建到 `dist/`                                                           |
+| `npm run build:pages`     | 单独构建 GitHub Pages 演示版至 `dist-pages/`，不改动完整版的 `dist/`                                   |
+| `npm run preview:pages`   | 预览刚构建的静态演示版，默认地址为 `http://127.0.0.1:4173/interview-planet/`                           |
+| `npm start`               | 运行独立的 Express 服务，需先构建                                                                      |
+| `npm run preview`         | 通过 Vite 预览构建产物及后端接口                                                                       |
+| `npm run import:articles` | 从外部面经接口重新抓取数据，更新 `src/data/interviewLibrary.json`                                      |
+| `npm test`                | 使用内存数据库和独立临时目录验证账号升级、帖子、图片、互动、重启持久化及旧版预览恢复，并检查面经库快照 |
+| `npm run lint`            | 检查代码规范                                                                                           |
+| `npm run type-check`      | 检查 TypeScript 和 Vue 模板类型                                                                        |
+| `npm run format`          | 使用 Prettier 格式化代码                                                                               |
 
 ## 更新 GitHub Pages
 
 发布源使用 `gh-pages` 分支根目录。运行 `npm run build:pages` 后，仅将 `dist-pages/` 内的静态文件（含 `.nojekyll`）部署到该分支。`main` 保留项目源码。若仓库改名，请同步调整 [Vite 配置](vite.config.ts) 中的项目子路径。演示版使用哈希路由，直接打开详情或刷新页面都无需服务端重写。
+
+## 面经库数据
+
+面经库的数据来自 [传智教育面经项目 h5 接口](https://s.apifox.cn/apidoc/docs-site/934563/api-20384521)，已保存为静态快照 [src/data/interviewLibrary.json](src/data/interviewLibrary.json)。接口列表本身需要 Bearer 登录；当前快照从接口返回的 545 条数据中保留了 193 篇有完整正文、通过标题和内容检查的面经。导入时会清理 HTML、筛选掉测试账号、重复标题、正文过短和明显被改乱的条目。
+
+运行时不会请求这个第三方接口，登录 token 也不会进入浏览器，因此 GitHub Pages 和本机完整版使用同一份数据。需要刷新时：
+
+```powershell
+$env:INTERVIEW_API_USERNAME = '你的接口账号'
+$env:INTERVIEW_API_PASSWORD = '你的接口密码'
+npm run import:articles
+```
+
+也可以设置 `INTERVIEW_API_TOKEN` 跳过登录，或用 `INTERVIEW_API_BASE` 指向其他接口地址。脚本按接口的推荐顺序读取全部页，并更新静态快照。面经库文章版权归原作者所有；如要用于商业场景，请先确认授权。
 
 ## 数据与备份
 
@@ -117,18 +133,18 @@ docker run -d --name interview-planet \
 
 前端通过 `src/api/auth.ts` 和 `src/api/community.ts` 访问同源 API。账号和互动请求使用 JSON，图片上传使用 `multipart/form-data`，密码不进入 URL。会话由浏览器通过 HttpOnly Cookie 携带。
 
-| 请求 | 成功结果 |
-| --- | --- |
-| `POST /api/auth/register` | 接收 `username` 和 `password`，创建用户及会话，返回 201 |
-| `POST /api/auth/login` | 接收 `username` 和 `password`，校验后返回 200 并设置会话 |
-| `GET /api/auth/me` | 返回 `{ user: { id, name, avatar } }`，游客返回 `{ user: null }` |
-| `POST /api/auth/logout` | 接收空 JSON 对象，注销当前会话并清除 Cookie，返回 204 |
-| `GET /api/community` | 返回当前用户及本人的收藏、喜欢 ID 列表、公开帖子和各帖子互动计数，游客的 `user` 为 `null` |
-| `POST /api/posts` | 登录后提交 `title`、`company`、`job`、`type`、`summary` 和文件 `cover`，返回 201 和新帖子 |
-| `DELETE /api/posts/:id` | 仅允许登录作者删除自己的面经，成功返回 204，非作者返回 403，帖子不存在返回 404 |
-| `POST /api/reactions` | 登录后提交字符串帖子编号 `id`、`kind`（`likes` 或 `favorites`）与布尔值 `active`，返回该类互动的实际总数 |
-| `POST /api/profile/avatar` | 登录后提交图片文件 `avatar`，返回新头像 URL |
-| `GET /api/media/:group/:name` | 读取上传目录中由服务生成的 WebP 封面或头像 |
+| 请求                          | 成功结果                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `POST /api/auth/register`     | 接收 `username` 和 `password`，创建用户及会话，返回 201                                                  |
+| `POST /api/auth/login`        | 接收 `username` 和 `password`，校验后返回 200 并设置会话                                                 |
+| `GET /api/auth/me`            | 返回 `{ user: { id, name, avatar } }`，游客返回 `{ user: null }`                                         |
+| `POST /api/auth/logout`       | 接收空 JSON 对象，注销当前会话并清除 Cookie，返回 204                                                    |
+| `GET /api/community`          | 返回当前用户及本人的收藏、喜欢 ID 列表、公开帖子和各帖子互动计数，游客的 `user` 为 `null`                |
+| `POST /api/posts`             | 登录后提交 `title`、`company`、`job`、`type`、`summary` 和文件 `cover`，返回 201 和新帖子                |
+| `DELETE /api/posts/:id`       | 仅允许登录作者删除自己的面经，成功返回 204，非作者返回 403，帖子不存在返回 404                           |
+| `POST /api/reactions`         | 登录后提交字符串帖子编号 `id`、`kind`（`likes` 或 `favorites`）与布尔值 `active`，返回该类互动的实际总数 |
+| `POST /api/profile/avatar`    | 登录后提交图片文件 `avatar`，返回新头像 URL                                                              |
+| `GET /api/media/:group/:name` | 读取上传目录中由服务生成的 WebP 封面或头像                                                               |
 
 接口错误通过 `message` 返回。输入不合法返回 400，账号或密码错误返回 401，用户名重复返回 409，超过频率限制返回 429。当前单进程服务会按 IP 限制注册请求和失败登录请求。
 
@@ -136,18 +152,18 @@ docker run -d --name interview-planet \
 
 ## 项目结构
 
-| 路径 | 说明 |
-| --- | --- |
-| `server/` | Express API、SQLite 表结构、账号、社区、图片处理及接口测试 |
-| `src/` | Vue 前端源码 |
-| `src/api/` | 同源 API 封装 |
-| `src/stores/community.ts` | Pinia 账号、帖子和互动状态 |
-| `src/views/` | 广场、详情、登录注册、个人主页等页面 |
-| `src/data/` | 示例面经与岗位、招聘类型目录 |
-| `src/assets/` | 插画、头像和示例封面 |
-| `docs/` | 图片署名、许可和生成提示词 |
-| `scripts/` | 运行时入口与旧版数据测试 |
-| `Dockerfile`、`.dockerignore` | 容器镜像的构建配置 |
+| 路径                          | 说明                                                       |
+| ----------------------------- | ---------------------------------------------------------- |
+| `server/`                     | Express API、SQLite 表结构、账号、社区、图片处理及接口测试 |
+| `src/`                        | Vue 前端源码                                               |
+| `src/api/`                    | 同源 API 封装                                              |
+| `src/stores/community.ts`     | Pinia 账号、帖子和互动状态                                 |
+| `src/views/`                  | 广场、详情、登录注册、个人主页等页面                       |
+| `src/data/`                   | 示例面经、岗位与招聘类型目录，以及面经库快照               |
+| `src/assets/`                 | 插画、头像和示例封面                                       |
+| `docs/`                       | 图片署名、许可和生成提示词                                 |
+| `scripts/`                    | 运行时入口、旧版与演示数据测试、面经库导入脚本             |
+| `Dockerfile`、`.dockerignore` | 容器镜像的构建配置                                         |
 
 ## 参与贡献
 

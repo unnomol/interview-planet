@@ -58,6 +58,11 @@ async function logout() {
         <RouterLink to="/" :class="{ active: route.name === 'home' || route.name === 'detail' }"
           >面经广场</RouterLink
         >
+        <RouterLink
+          to="/library"
+          :class="{ active: route.name === 'library' || route.name === 'library-detail' }"
+          >面经库</RouterLink
+        >
         <RouterLink to="/me" :class="{ active: route.meta.requiresLogin }">个人主页</RouterLink>
       </nav>
       <div class="account">
