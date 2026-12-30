@@ -1,0 +1,36 @@
+import{c,d as A,b as E,s as S,x as I,g as r,h as t,k as v,q as N,i as l,j as a,w as F,v as R,p as x,F as b,n as _,C as z,t as y,y as q,a as T,z as j,u as Q,A as H,f as i,B as U,D as J,E as O,_ as P}from"./index-B7JaC2vg.js";import{j as W,t as X}from"./catalog-B8WJFkwU.js";import{I as G}from"./InterviewFeed-BKd44Z-B.js";import{E as K}from"./ExploreAside-db057W-R.js";import{X as M}from"./saveError-C4mNt_Sz.js";import"./PostActions-D5rzL7GO.js";/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Y={name:"briefcase-business",size:24,node:[["path",{d:"M12 12h.01",key:"1mp3jc"}],["path",{d:"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2",key:"1ksdt3"}],["path",{d:"M22 13a18.15 18.15 0 0 1-20 0",key:"12hx5q"}],["rect",{width:"20",height:"14",x:"2",y:"6",rx:"2",key:"i6l2r4"}]]},Z=c(Y);/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const ee={name:"clock-3",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 6v6h4",key:"135r8i"}]]},te=c(ee);/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const se={name:"flame",size:24,node:[["path",{d:"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4",key:"1slcih"}]]},ae=c(se);/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const oe={name:"layers",size:24,node:[["path",{d:"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",key:"zw3jo"}],["path",{d:"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",key:"1wduqc"}],["path",{d:"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",key:"kqbvx6"}]],aliases:["layers-3"]},ne=c(oe);/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const le={name:"search",size:24,node:[["path",{d:"m21 21-4.34-4.34",key:"14j7rj"}],["circle",{cx:"11",cy:"11",r:"8",key:"4ej97u"}]]},ie=c(le);/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const re={name:"sparkles",size:24,node:[["path",{d:"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",key:"1s2grr"}],["path",{d:"M20 2v4",key:"1rf3ol"}],["path",{d:"M22 4h-4",key:"gwowj6"}],["circle",{cx:"4",cy:"20",r:"2",key:"6kqj1y"}]],aliases:["stars"]},ue=c(re);/**
+ * @license @lucide/vue v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const de={name:"trending-up",size:24,node:[["path",{d:"M16 7h6v6",key:"box55l"}],["path",{d:"m22 7-8.5 8.5-5-5L2 17",key:"1t1m79"}]]},ce=c(de),pe="/interview-planet/assets/orbit-D90_w5ki.webp",ve={class:"hero"},ye={class:"container hero-content"},me={class:"keywords"},he=["onClick"],ke={class:"container layout"},be={class:"feed","aria-label":"面经列表"},fe={class:"toolbar"},_e={class:"tabs",role:"group","aria-label":"排序"},we=["aria-pressed","onClick"],ge={class:"filters"},Ce=["value"],xe=["value"],ze={key:0,class:"results",role:"status"},qe=A({__name:"HomeView",setup(je){const u=T(),D=Q(),$=E(),L=[{value:"",label:"推荐",icon:ue},{value:"latest",label:"最新",icon:te},{value:"hot",label:"热门",icon:ae}],V=["字节跳动","前端开发","Java","产品经理"],m=j(()=>String(u.query.q||"")),d=S(m.value);I(m,n=>{d.value=n});function w(n){D.replace({query:{...u.query,...n}})}function f(n){d.value=n.trim(),w({q:d.value||void 0,job:void 0,type:void 0})}function g(n,e){const p=e.target.value;w({[n]:p||void 0})}const C=j(()=>{const{sort:n,job:e,type:p}=u.query,s=m.value.toLowerCase().split(/\s+/),h=$.posts.filter(o=>{if(e&&o.job!==e||p&&o.type!==p)return!1;const k=[o.title,o.summary,o.company,o.job,o.type,o.author,...o.sections.flat()].join(" ").toLowerCase();return s.every(B=>k.includes(B))});return n==="latest"&&h.sort((o,k)=>o.minutesAgo-k.minutesAgo),n==="hot"&&h.sort((o,k)=>k.views-o.views),h});return(n,e)=>{const p=H("RouterLink");return i(),r(b,null,[t("section",ve,[e[10]||(e[10]=t("img",{class:"sky",src:pe,width:"2172",height:"724",alt:"",fetchpriority:"high"},null,-1)),t("div",ye,[e[8]||(e[8]=t("div",{class:"eyebrow","aria-hidden":"true"},[t("svg",{viewBox:"0 0 64 16",width:"64",height:"16"},[t("path",{d:"M0 8H45",stroke:"currentColor"}),t("path",{d:"M54 0Q55 7 62 8Q55 9 54 16Q53 9 46 8Q53 7 54 0",fill:"currentColor"})]),v(" INTERVIEW PLANET ")],-1)),e[9]||(e[9]=t("h1",null,[v("下一站，心动 "),t("em",null,"Offer")],-1)),t("form",{class:"search-box",role:"search",onSubmit:e[2]||(e[2]=N(s=>f(d.value),["prevent"]))},[l(a(ie),{"aria-hidden":"true",size:21,"stroke-width":2.2}),F(t("input",{"onUpdate:modelValue":e[0]||(e[0]=s=>d.value=s),type:"text",placeholder:"搜索公司、岗位或面试关键词","aria-label":"搜索面经",maxlength:"80"},null,512),[[R,d.value]]),d.value?(i(),r("button",{key:0,type:"button","aria-label":"清空搜索",class:"clear",onClick:e[1]||(e[1]=s=>f(""))},[l(a(M),{size:17})])):x("",!0),e[6]||(e[6]=t("button",{class:"primary",type:"submit"},"搜索",-1))],32),t("div",me,[t("span",null,[l(a(ce),{size:16,"aria-hidden":"true"}),e[7]||(e[7]=v("热搜",-1))]),(i(),r(b,null,_(V,s=>t("button",{key:s,onClick:h=>f(s)},y(s),9,he)),64))])])]),t("div",ke,[t("section",be,[t("div",fe,[t("div",_e,[(i(),r(b,null,_(L,s=>t("button",{key:s.value,class:U({active:(a(u).query.sort||"")===s.value}),"aria-pressed":(a(u).query.sort||"")===s.value,onClick:h=>w({sort:s.value||void 0})},[(i(),J(O(s.icon),{size:18,"aria-hidden":"true"})),v(y(s.label),1)],10,we)),64))]),t("div",ge,[t("label",null,[l(a(Z),{size:15,"aria-hidden":"true"}),t("select",{"aria-label":"岗位",value:a(u).query.job||"",onChange:e[3]||(e[3]=s=>g("job",s))},[e[11]||(e[11]=t("option",{value:""},"全部岗位",-1)),(i(!0),r(b,null,_(a(W),s=>(i(),r("option",{key:s},y(s),1))),128))],40,Ce),l(a(z),{"aria-hidden":"true",size:15})]),t("label",null,[l(a(ne),{size:15,"aria-hidden":"true"}),t("select",{"aria-label":"招聘类型",value:a(u).query.type||"",onChange:e[4]||(e[4]=s=>g("type",s))},[e[12]||(e[12]=t("option",{value:""},"招聘类型",-1)),(i(!0),r(b,null,_(a(X),s=>(i(),r("option",{key:s},y(s),1))),128))],40,xe),l(a(z),{"aria-hidden":"true",size:15})])])]),m.value?(i(),r("div",ze,[t("span",null,"“"+y(m.value)+"” 的搜索结果 · "+y(C.value.length)+" 篇",1),t("button",{onClick:e[5]||(e[5]=s=>f(""))},[e[13]||(e[13]=v("清除搜索",-1)),l(a(M),{size:15})])])):x("",!0),l(G,{posts:C.value},{default:q(()=>[e[15]||(e[15]=t("p",null,"没找到符合条件的面经",-1)),l(p,{to:"/"},{default:q(()=>[...e[14]||(e[14]=[v("清空筛选，查看全部面经",-1)])]),_:1})]),_:1},8,["posts"])]),l(K)])],64)}}}),Ae=P(qe,[["__scopeId","data-v-5c2688ac"]]);export{Ae as default};
