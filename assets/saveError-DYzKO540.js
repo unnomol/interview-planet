@@ -1,0 +1,1 @@
+import{a as o,u,T as a,V as n,W as i}from"./index-CwvFyYIR.js";function p(){const s=o(),t=u();return e=>{var r;return(e instanceof a||n(e)&&((r=e.response)==null?void 0:r.status)===401)&&t.replace({name:"login",query:{redirect:s.fullPath,expired:"1"}}),i(e)}}export{p as u};
