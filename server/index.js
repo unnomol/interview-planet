@@ -14,8 +14,9 @@ app.use(express.static(dist))
 app.get('/{*path}', (req, res) => res.sendFile(resolve(dist, 'index.html')))
 
 const port = Number(process.env.PORT || 3000)
-const server = app.listen(port, '127.0.0.1', () => {
-  process.stdout.write('面试星球已启动 http://127.0.0.1:' + port + '/\n')
+const host = process.env.HOST || '127.0.0.1'
+const server = app.listen(port, host, () => {
+  process.stdout.write('面试星球已启动 http://' + host + ':' + port + '/\n')
 })
 server.once('close', api.close)
 process.once('SIGTERM', () => server.close())

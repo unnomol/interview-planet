@@ -55,10 +55,26 @@ npm start
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `PORT` | `3000` | `npm start` 启动的独立服务监听端口 |
+| `HOST` | `127.0.0.1` | `npm start` 的监听地址；容器或云平台中设为 `0.0.0.0` |
 | `PLANET_DB` | `server/data/planet.sqlite` | SQLite 数据库文件路径。上传文件保存在数据库文件同级的 `uploads/` 目录 |
 | `PLANET_ORIGIN` | 未设置 | 站点对外访问的完整来源，例如 `https://example.com`（末尾不加斜杠）。用于请求来源校验；以 `https://` 开头时，会话 Cookie 会启用 `Secure` |
 
-项目不会自动读取 `.env` 文件，请通过 shell、进程管理器或容器注入环境变量。独立服务固定监听 `127.0.0.1`；部署到服务器时，请先执行 `npm ci && npm run build`，再运行 `npm start`，并在同机配置 Nginx、Caddy 等反向代理提供 HTTPS，同时设置 `PLANET_ORIGIN`。不要将 `server/data/` 或数据库文件暴露到 Web。
+项目不会自动读取 `.env` 文件，请通过 shell、进程管理器或容器注入环境变量。独立服务默认监听 `127.0.0.1`，由 `HOST` 控制；部署到服务器时，可先执行 `npm ci && npm run build`，再运行 `npm start`，并在同机配置 Nginx、Caddy 等反向代理提供 HTTPS，同时设置 `PLANET_ORIGIN`。也可以使用下方 Docker 方式部署。不要将 `server/data/` 或数据库文件暴露到 Web。
+
+## Docker 部署
+
+仓库提供 [Dockerfile](Dockerfile)，构建镜像时会安装依赖、执行类型检查并生成前端静态文件。容器默认设置 `HOST=0.0.0.0`、`PORT=3000` 和 `PLANET_DB=/data/planet.sqlite`。
+
+```bash
+docker build -t interview-planet .
+docker run -d --name interview-planet \
+  -p 3000:3000 \
+  -v interview-planet-data:/data \
+  -e PLANET_ORIGIN=http://localhost:3000 \
+  interview-planet
+```
+
+打开 <http://127.0.0.1:3000/>。`/data` 卷保存 SQLite 数据库和上传文件；在云平台部署时，将持久卷挂载到 `/data`，并把 `PLANET_ORIGIN` 改成站点的实际 HTTPS 地址。
 
 ## 可用命令
 
@@ -113,6 +129,7 @@ npm start
 | `src/assets/` | 插画、头像和示例封面 |
 | `docs/` | 图片署名、许可和生成提示词 |
 | `scripts/` | 运行时入口与旧版数据测试 |
+| `Dockerfile`、`.dockerignore` | 容器镜像的构建配置 |
 
 ## 参与贡献
 
