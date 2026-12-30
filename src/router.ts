@@ -54,22 +54,18 @@ const router = createRouter({
         },
       ],
     },
-    ...(isDemo
-      ? []
-      : [
-          {
-            path: '/login',
-            name: 'login',
-            component: () => import('./views/AuthView.vue'),
-            meta: { title: '登录', authPage: true },
-          },
-          {
-            path: '/register',
-            name: 'register',
-            component: () => import('./views/AuthView.vue'),
-            meta: { title: '注册', authPage: true },
-          },
-        ]),
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('./views/AuthView.vue'),
+      meta: { title: '登录', authPage: true },
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: () => import('./views/AuthView.vue'),
+      meta: { title: '注册', authPage: true },
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, from, saved) {
@@ -87,14 +83,14 @@ router.beforeEach(async (to, from) => {
       await store.refreshSession()
     } catch (error) {
       showToast(authError(error))
-      if (protectedPage && !isDemo) return { name: 'login', query: { redirect: to.fullPath } }
+      if (protectedPage) return { name: 'login', query: { redirect: to.fullPath } }
       return
     }
   }
-  if (!isDemo && !store.user && protectedPage) {
+  if (!store.user && protectedPage) {
     return { name: 'login', query: { redirect: to.fullPath } }
   }
-  if (store.user && to.meta.authPage) return { name: 'mine' }
+  if (!isDemo && store.user && to.meta.authPage) return { name: 'mine' }
 })
 
 router.afterEach((to) => {

@@ -11,6 +11,7 @@ import {
 import 'vant/es/form/style'
 import 'vant/es/field/style'
 import 'vant/es/button/style'
+import { isDemo } from '../config'
 import { useCommunityStore } from '../stores/community'
 
 import { authError } from '../api/auth'
@@ -19,6 +20,11 @@ const route = useRoute()
 const router = useRouter()
 const store = useCommunityStore()
 const registering = computed(() => route.name === 'register')
+const heading = computed(() => {
+  if (!isDemo) return registering.value ? '加入面试星球' : '欢迎回来'
+  if (registering.value) return '注册体验账号'
+  return store.user ? '切换体验账号' : '登录体验账号'
+})
 const account = ref('')
 const password = ref('')
 const confirmPassword = ref('')
@@ -27,13 +33,22 @@ const pending = ref(false)
 const errorMessage = ref('')
 const errors = ref<FieldValidateError[]>([])
 const fieldNames: Record<string, string> = {
-  account: '用户名',
-  password: '密码',
+  account: isDemo ? '本机昵称' : '用户名',
+  password: isDemo ? '演示密码' : '密码',
   confirm: '确认密码',
 }
 
 function focusField(name?: string) {
   document.getElementById('auth-' + name)?.focus()
+}
+
+function chooseNickname(event: Event) {
+  const select = event.target as HTMLSelectElement
+  account.value = select.value
+  select.value = ''
+  password.value = ''
+  visible.value = false
+  focusField('password')
 }
 
 async function onFailed(result: { errors: FieldValidateError[] }) {
@@ -84,8 +99,11 @@ async function enter() {
   <section class="auth">
     <div class="container">
       <div class="form-area panel">
-        <h1>{{ registering ? '加入面试星球' : '欢迎回来' }}</h1>
-        <p>
+        <h1>{{ heading }}</h1>
+        <p v-if="isDemo">
+          {{ store.persistent ? '账号仅在此浏览器有效。' : '刷新后账号会清空。' }}请使用测试密码。
+        </p>
+        <p v-else>
           {{ registering ? '注册成功后将自动登录。' : '登录后可在个人主页查看收藏和喜欢。' }}
         </p>
         <VanForm :key="route.path" :disabled="pending" @submit="enter" @failed="onFailed">
@@ -100,14 +118,31 @@ async function enter() {
               {{ fieldNames[error.name || ''] }}
             </button>
           </div>
-          <label for="auth-account">用户名</label>
+          <div class="account-label">
+            <label for="auth-account">{{ fieldNames.account }}</label>
+            <select
+              v-if="isDemo && !registering && store.demoNicknames.length"
+              aria-label="选择本机账号"
+              :disabled="pending"
+              @change="chooseNickname"
+            >
+              <option value="" disabled selected>选择本机账号</option>
+              <option v-for="name in store.demoNicknames" :key="name" :value="name">
+                {{ name }}
+              </option>
+            </select>
+          </div>
           <VanField
             id="auth-account"
             v-model="account"
             name="account"
             maxlength="14"
-            autocomplete="username"
-            :placeholder="registering ? '设置用户名（2–14 个字）' : '输入用户名'"
+            :autocomplete="isDemo ? 'off' : 'username'"
+            :placeholder="
+              registering
+                ? '设置' + fieldNames.account + '（2–14 个字）'
+                : '输入' + fieldNames.account
+            "
             :rules="[
               {
                 validator: validName,
@@ -117,14 +152,18 @@ async function enter() {
           >
             <template #left-icon><UserRound aria-hidden="true" :size="18" /></template>
           </VanField>
-          <label for="auth-password">密码</label>
+          <label for="auth-password">{{ fieldNames.password }}</label>
           <VanField
             id="auth-password"
             v-model="password"
             name="password"
             :type="visible ? 'text' : 'password'"
-            :autocomplete="registering ? 'new-password' : 'current-password'"
-            :placeholder="registering ? '设置密码（8–128 位）' : '输入密码'"
+            :autocomplete="isDemo ? 'off' : registering ? 'new-password' : 'current-password'"
+            :placeholder="
+              registering
+                ? '设置' + fieldNames.password + '（8–128 位）'
+                : '输入' + fieldNames.password
+            "
             :rules="[{ validator: validPassword, message: '请输入 8–128 位密码，不能全为空格' }]"
           >
             <template #left-icon><LockKeyhole aria-hidden="true" :size="18" /></template>
@@ -149,8 +188,8 @@ async function enter() {
               v-model="confirmPassword"
               name="confirm"
               type="password"
-              autocomplete="new-password"
-              placeholder="再次输入密码"
+              :autocomplete="isDemo ? 'off' : 'new-password'"
+              :placeholder="'再次输入' + fieldNames.password"
               :rules="[{ validator: matches, message: '两次密码不一致' }]"
             >
               <template #left-icon><LockKeyhole aria-hidden="true" :size="18" /></template>
@@ -221,6 +260,28 @@ label {
   margin: 18px 0 8px;
   font-weight: 500;
   color: #e3e7fd;
+}
+.account-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.account-label label {
+  margin-top: 0;
+}
+.account-label select {
+  color: var(--primary);
+  max-width: 60%;
+  padding: 0 2px;
+  background: transparent;
+  font-size: 13px;
+  border: 0;
+  border-radius: 5px;
+}
+.account-label option {
+  background: var(--surface);
+  color: var(--text);
 }
 .van-cell {
   padding: 11px 14px;

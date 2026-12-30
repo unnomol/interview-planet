@@ -12,6 +12,8 @@ const { deletePost, getCommunity, publish, setReaction, uploadAvatar } = isDemo 
 export const useCommunityStore = defineStore('community', () => {
   const viewer = ref<Viewer | null>(null)
   const ready = ref(false)
+  const demoNicknames = ref<string[]>([])
+  const persistent = ref(true)
   const published = ref<Interview[]>([])
   const counts = ref<Counts>({})
 
@@ -39,14 +41,18 @@ export const useCommunityStore = defineStore('community', () => {
     const data = await getCommunity()
     if (current !== revision) return
     viewer.value = data.user
+    if (data.demo) {
+      demoNicknames.value = data.demo.nicknames
+      persistent.value = data.demo.persistent
+    }
     published.value = data.posts
     counts.value = data.counts
     ready.value = true
   }
 
   async function signIn(mode: 'login' | 'register', name: string, password: string) {
-    if (isDemo) return
-    const account = await authenticate(mode, name, password)
+    const signInAccount = isDemo ? demo.authenticate : authenticate
+    const account = await signInAccount(mode, name, password)
     revision++
     viewer.value = { ...account, likes: [], favorites: [] }
     // 登录跳转前由路由守卫加载这个账号的互动列表。
@@ -54,8 +60,8 @@ export const useCommunityStore = defineStore('community', () => {
   }
 
   async function logout() {
-    if (isDemo) return
-    await endSession()
+    if (isDemo) await demo.endSession()
+    else await endSession()
     revision++
     viewer.value = null
   }
@@ -115,6 +121,8 @@ export const useCommunityStore = defineStore('community', () => {
     user,
     posts,
     ready,
+    demoNicknames,
+    persistent,
     refreshSession,
     signIn,
     logout,

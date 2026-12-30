@@ -8,6 +8,7 @@ export type Draft = Pick<Interview, 'title' | 'company' | 'job' | 'type' | 'summ
 export type Counts = Record<string, Record<Reaction, number>>
 
 interface Community {
+  demo?: { nicknames: string[]; persistent: boolean }
   user: Viewer | null
   posts: Interview[]
   counts: Counts

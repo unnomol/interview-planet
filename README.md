@@ -11,7 +11,11 @@
 
 [打开面试星球演示版](https://unnomol.github.io/interview-planet/) · [查看示例面经](https://unnomol.github.io/interview-planet/#/interview/1)
 
-GitHub Pages 演示版免注册，自动使用体验账号。可以搜索、筛选、浏览帖子，试用发帖、删除、喜欢、收藏和更换头像。演示数据和所选照片仅保存在当前浏览器的 IndexedDB 中，其他访客无法看到。清除站点数据会移除这些记录。禁用 IndexedDB 时只能临时体验。
+[注册体验账号](https://unnomol.github.io/interview-planet/#/register) · [登录演示版](https://unnomol.github.io/interview-planet/#/login)
+
+访客可浏览和搜索示例面经。在当前浏览器设置昵称和 8–128 位演示密码，注册后将自动登录。点击头像可切换账号或退出，重新登录时可选择已注册的本机昵称。不同昵称分别保存自己的发帖、收藏、喜欢和头像。同一浏览器里的其他昵称也可阅读已发的面经。
+
+请使用专用测试密码。演示版在浏览器内使用 Web Crypto 和随机盐计算密码校验值，IndexedDB 仅保存校验值、盐和本机演示数据，不发送账号或照片到服务器。演示账号仅用于体验流程，不适合保存敏感内容。清除站点数据会移除这些记录，换浏览器或设备无法同步。浏览器禁用 IndexedDB 时只能临时体验。使用过原单人版的访客可以注册原昵称“体验用户”，设置演示密码并保留原来的记录。
 
 本机开发和生产构建仍使用 Node.js、SQLite 和本地上传目录。两种模式的数据彼此独立。
 

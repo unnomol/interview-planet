@@ -1,5 +1,6 @@
 import { isAxiosError } from 'axios'
 import { isDemo } from '../config'
+import { DemoError } from './demo'
 import { request } from '../utils/request'
 
 export interface Account {
@@ -19,6 +20,7 @@ export async function endSession() {
 
 export function authError(error: unknown) {
   if (isDemo) {
+    if (error instanceof DemoError) return error.message
     if (error instanceof DOMException && error.name === 'QuotaExceededError') {
       return '浏览器存储空间不足，请清理空间后重试'
     }

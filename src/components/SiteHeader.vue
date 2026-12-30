@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { ArrowLeft, PenLine, ChevronDown, LogOut, UserRound, Heart, Bookmark } from '@lucide/vue'
+import {
+  ArrowLeft,
+  ArrowRightLeft,
+  PenLine,
+  ChevronDown,
+  LogOut,
+  UserRound,
+  Heart,
+  Bookmark,
+} from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
 import { showToast } from 'vant'
@@ -53,7 +62,7 @@ async function logout() {
       </nav>
       <div class="account">
         <span v-if="isDemo" class="demo" title="新帖、照片、喜欢和收藏仅在当前浏览器可见"
-          >演示版<span> · 数据仅存本机</span></span
+          >演示版<span> · {{ store.persistent ? '数据仅存本机' : '刷新后清空' }}</span></span
         >
         <RouterLink v-if="route.meta.authPage" to="/" class="back-home"
           ><ArrowLeft aria-hidden="true" :size="17" />返回广场</RouterLink
@@ -91,12 +100,13 @@ async function logout() {
               <RouterLink to="/me/likes"
                 ><Heart aria-hidden="true" :size="16" />我的喜欢</RouterLink
               >
-              <button v-if="!isDemo" @click="logout">
-                <LogOut aria-hidden="true" :size="16" />退出登录
-              </button>
+              <RouterLink v-if="isDemo" to="/login"
+                ><ArrowRightLeft aria-hidden="true" :size="16" />切换账号</RouterLink
+              >
+              <button @click="logout"><LogOut aria-hidden="true" :size="16" />退出登录</button>
             </div>
           </div>
-          <div v-else-if="!isDemo" class="auth-links">
+          <div v-else class="auth-links">
             <RouterLink :to="{ name: 'login', query: authQuery }">登录</RouterLink>
             <RouterLink class="register" :to="{ name: 'register', query: authQuery }"
               >注册</RouterLink

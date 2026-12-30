@@ -18,7 +18,7 @@
   "scripts": {
     "dev": "node scripts/runtime.js node_modules/vite/bin/vite.js --host 127.0.0.1",
     "start": "node scripts/runtime.js server/index.js",
-    "test": "node scripts/runtime.js --test server/auth.test.js server/community.test.js scripts/legacy.test.js",
+    "test": "node scripts/runtime.js --test server/auth.test.js server/community.test.js scripts/legacy.test.js scripts/demo.test.js",
     "type-check": "vue-tsc --noEmit",
     "build": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build",
     "build:pages": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build --mode pages",

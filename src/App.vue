@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { isDemo } from './config'
 import { useCommunityStore } from './stores/community'
 import SiteHeader from './components/SiteHeader.vue'
 
@@ -20,7 +21,7 @@ async function syncAccount() {
   }
   if (!store.user && (route.meta.requiresLogin || route.query.write === '1')) {
     await router.replace({ name: 'login', query: { redirect: route.fullPath } })
-  } else if (store.user && route.meta.authPage) {
+  } else if (!isDemo && store.user && route.meta.authPage) {
     await router.replace('/me')
   }
 }
