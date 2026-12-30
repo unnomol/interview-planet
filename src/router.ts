@@ -1,5 +1,6 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import { showToast } from 'vant'
+import { isDemo } from './config'
 import { authError } from './api/auth'
 import { useCommunityStore } from './stores/community'
 
@@ -12,7 +13,9 @@ declare module 'vue-router' {
 }
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: isDemo
+    ? createWebHashHistory(import.meta.env.BASE_URL)
+    : createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
@@ -51,18 +54,22 @@ const router = createRouter({
         },
       ],
     },
-    {
-      path: '/login',
-      name: 'login',
-      component: () => import('./views/AuthView.vue'),
-      meta: { title: '登录', authPage: true },
-    },
-    {
-      path: '/register',
-      name: 'register',
-      component: () => import('./views/AuthView.vue'),
-      meta: { title: '注册', authPage: true },
-    },
+    ...(isDemo
+      ? []
+      : [
+          {
+            path: '/login',
+            name: 'login',
+            component: () => import('./views/AuthView.vue'),
+            meta: { title: '登录', authPage: true },
+          },
+          {
+            path: '/register',
+            name: 'register',
+            component: () => import('./views/AuthView.vue'),
+            meta: { title: '注册', authPage: true },
+          },
+        ]),
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, from, saved) {
@@ -80,11 +87,11 @@ router.beforeEach(async (to, from) => {
       await store.refreshSession()
     } catch (error) {
       showToast(authError(error))
-      if (protectedPage) return { name: 'login', query: { redirect: to.fullPath } }
+      if (protectedPage && !isDemo) return { name: 'login', query: { redirect: to.fullPath } }
       return
     }
   }
-  if (!store.user && protectedPage) {
+  if (!isDemo && !store.user && protectedPage) {
     return { name: 'login', query: { redirect: to.fullPath } }
   }
   if (store.user && to.meta.authPage) return { name: 'mine' }

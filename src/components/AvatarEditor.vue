@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { Camera, Upload, X } from '@lucide/vue'
 import { showToast } from 'vant'
+import { isDemo } from '../config'
 import { imageTypes, imageLimitMB } from '../data/catalog'
 import { useCommunityStore } from '../stores/community'
 import { usePhotoPicker } from '../utils/cover'
@@ -66,7 +67,7 @@ async function save() {
     <div class="preview" role="img" :aria-label="photo ? '新头像预览' : '当前头像'">
       <UserAvatar :index="preview || avatar" :size="120" />
     </div>
-    <p>头像将显示照片中央的圆形区域</p>
+    <p>{{ isDemo ? '演示头像仅保存在当前浏览器' : '头像将显示照片中央的圆形区域' }}</p>
     <p id="avatar-hint" class="hint">支持 JPG、PNG、WebP，最大 {{ imageLimitMB }} MB</p>
     <p v-if="message" class="error" role="alert">{{ message }}</p>
     <input

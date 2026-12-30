@@ -4,7 +4,7 @@ import ts from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
 
 export default ts.config(
-  { ignores: ['dist/**'] },
+  { ignores: ['dist/**', 'dist-pages/**'] },
   js.configs.recommended,
   ...ts.configs.recommended,
   ...vue.configs['flat/recommended'],

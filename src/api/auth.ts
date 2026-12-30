@@ -1,4 +1,5 @@
 import { isAxiosError } from 'axios'
+import { isDemo } from '../config'
 import { request } from '../utils/request'
 
 export interface Account {
@@ -17,6 +18,12 @@ export async function endSession() {
 }
 
 export function authError(error: unknown) {
+  if (isDemo) {
+    if (error instanceof DOMException && error.name === 'QuotaExceededError') {
+      return '浏览器存储空间不足，请清理空间后重试'
+    }
+    return '暂时无法读写演示数据，请检查浏览器存储设置'
+  }
   if (isAxiosError(error)) {
     const message = error.response?.data?.message
     if (typeof message === 'string') return message

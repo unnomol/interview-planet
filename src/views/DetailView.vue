@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { logoUrl } from '../config'
 import { computed } from 'vue'
 import { coverLicenses } from '../data/interviews'
 import { ArrowLeft, Camera } from '@lucide/vue'
@@ -56,7 +57,7 @@ function goBack() {
       </footer>
     </article>
     <section v-else class="panel empty">
-      <img src="/planet.svg?v=2" alt="" />
+      <img :src="logoUrl" alt="" />
       <p>这篇面经暂时无法查看</p>
       <RouterLink to="/">返回面经广场</RouterLink>
     </section>

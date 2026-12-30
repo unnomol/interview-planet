@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { ImagePlus, PenLine, X } from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
+import { isDemo } from '../config'
 import { useCommunityStore } from '../stores/community'
 import { imageTypes, imageLimitMB, jobs, types } from '../data/catalog'
 import { usePhotoPicker } from '../utils/cover'
@@ -19,7 +20,7 @@ const { picker, photo, preview, reading, message, clearPhoto, choosePhoto } = us
 const publishing = ref(false)
 const account = store.user
 const previous =
-  account && route.query.preview
+  !isDemo && account && route.query.preview
     ? readLegacy(account)?.posts.find((post) => post.id === route.query.preview)
     : undefined
 
@@ -62,7 +63,8 @@ async function save() {
         <X aria-hidden="true" :size="21" />
       </button>
     </div>
-    <p>发布后，所有人都能在面经广场看到你的面经和封面。</p>
+    <p v-if="isDemo">演示版的面经和照片只保存在当前浏览器，其他访客无法看到。</p>
+    <p v-else>发布后，所有人都能在面经广场看到你的面经和封面。</p>
     <form :aria-busy="publishing" @submit.prevent="save">
       <fieldset :disabled="publishing">
         <label

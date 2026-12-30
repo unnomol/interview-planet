@@ -3,6 +3,7 @@ import { ArrowLeft, PenLine, ChevronDown, LogOut, UserRound, Heart, Bookmark } f
 import { useRoute, useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
 import { showToast } from 'vant'
+import { isDemo, logoUrl } from '../config'
 import { authError } from '../api/auth'
 import { useCommunityStore } from '../stores/community'
 import UserAvatar from './UserAvatar.vue'
@@ -42,7 +43,7 @@ async function logout() {
   <header class="site-header">
     <div class="container bar">
       <RouterLink class="brand" to="/">
-        <img src="/planet.svg?v=2" alt="" width="44" height="42" />面试星球
+        <img :src="logoUrl" alt="" width="44" height="42" />面试星球
       </RouterLink>
       <nav v-if="!route.meta.authPage" aria-label="主导航">
         <RouterLink to="/" :class="{ active: route.name === 'home' || route.name === 'detail' }"
@@ -51,6 +52,9 @@ async function logout() {
         <RouterLink to="/me" :class="{ active: route.meta.requiresLogin }">个人主页</RouterLink>
       </nav>
       <div class="account">
+        <span v-if="isDemo" class="demo" title="新帖、照片、喜欢和收藏仅在当前浏览器可见"
+          >演示版<span> · 数据仅存本机</span></span
+        >
         <RouterLink v-if="route.meta.authPage" to="/" class="back-home"
           ><ArrowLeft aria-hidden="true" :size="17" />返回广场</RouterLink
         >
@@ -87,10 +91,12 @@ async function logout() {
               <RouterLink to="/me/likes"
                 ><Heart aria-hidden="true" :size="16" />我的喜欢</RouterLink
               >
-              <button @click="logout"><LogOut aria-hidden="true" :size="16" />退出登录</button>
+              <button v-if="!isDemo" @click="logout">
+                <LogOut aria-hidden="true" :size="16" />退出登录
+              </button>
             </div>
           </div>
-          <div v-else class="auth-links">
+          <div v-else-if="!isDemo" class="auth-links">
             <RouterLink :to="{ name: 'login', query: authQuery }">登录</RouterLink>
             <RouterLink class="register" :to="{ name: 'register', query: authQuery }"
               >注册</RouterLink
@@ -165,6 +171,23 @@ nav .active::after {
 .account {
   margin-left: auto;
   gap: 24px;
+}
+.demo {
+  border: 1px solid #494068;
+  border-radius: 8px;
+  padding: 4px 9px;
+  background: #241f3c;
+  color: #c5b8ff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.demo span {
+  color: #c1bfd7;
+}
+@media (max-width: 1060px) {
+  .demo span {
+    display: none;
+  }
 }
 .write {
   height: 38px;

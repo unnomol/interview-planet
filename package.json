@@ -21,6 +21,8 @@
     "test": "node scripts/runtime.js --test server/auth.test.js server/community.test.js scripts/legacy.test.js",
     "type-check": "vue-tsc --noEmit",
     "build": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build",
+    "build:pages": "vue-tsc --noEmit && node scripts/runtime.js node_modules/vite/bin/vite.js build --mode pages",
+    "preview:pages": "node scripts/runtime.js node_modules/vite/bin/vite.js preview --mode pages --host 127.0.0.1",
     "preview": "node scripts/runtime.js node_modules/vite/bin/vite.js preview --host 127.0.0.1",
     "lint": "eslint .",
     "format": "prettier --write src server/*.js scripts/*.js *.ts *.js index.html"

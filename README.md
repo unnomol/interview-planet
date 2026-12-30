@@ -7,6 +7,14 @@
 
 > 示例面经的故事为虚构内容；封面照片来自维基共享资源，摄影者与许可见 [照片来源](docs/post-covers.md)。项目插画与生成提示词见 [背景及头像说明](docs/artwork.md)。
 
+## 在线演示
+
+[打开面试星球演示版](https://unnomol.github.io/interview-planet/) · [查看示例面经](https://unnomol.github.io/interview-planet/#/interview/1)
+
+GitHub Pages 演示版免注册，自动使用体验账号。可以搜索、筛选、浏览帖子，试用发帖、删除、喜欢、收藏和更换头像。演示数据和所选照片仅保存在当前浏览器的 IndexedDB 中，其他访客无法看到。清除站点数据会移除这些记录。禁用 IndexedDB 时只能临时体验。
+
+本机开发和生产构建仍使用 Node.js、SQLite 和本地上传目录。两种模式的数据彼此独立。
+
 ## 功能
 
 - 广场支持关键词搜索、岗位和招聘类型筛选，以及推荐、最新、热门排序。
@@ -82,12 +90,18 @@ docker run -d --name interview-planet \
 | --- | --- |
 | `npm run dev` | 启动开发服务器，同时提供页面和 `/api` |
 | `npm run build` | 执行类型检查，并把前端静态文件构建到 `dist/` |
+| `npm run build:pages` | 单独构建 GitHub Pages 演示版至 `dist-pages/`，不改动完整版的 `dist/` |
+| `npm run preview:pages` | 预览刚构建的静态演示版，默认地址为 `http://127.0.0.1:4173/interview-planet/` |
 | `npm start` | 运行独立的 Express 服务，需先构建 |
 | `npm run preview` | 通过 Vite 预览构建产物及后端接口 |
 | `npm test` | 使用内存数据库和独立临时目录验证账号升级、帖子、图片、互动、重启持久化及旧版预览恢复 |
 | `npm run lint` | 检查代码规范 |
 | `npm run type-check` | 检查 TypeScript 和 Vue 模板类型 |
 | `npm run format` | 使用 Prettier 格式化代码 |
+
+## 更新 GitHub Pages
+
+发布源使用 `gh-pages` 分支根目录。运行 `npm run build:pages` 后，仅将 `dist-pages/` 内的静态文件（含 `.nojekyll`）部署到该分支。`main` 保留项目源码。若仓库改名，请同步调整 [Vite 配置](vite.config.ts) 中的项目子路径。演示版使用哈希路由，直接打开详情或刷新页面都无需服务端重写。
 
 ## 数据与备份
 

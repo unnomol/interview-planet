@@ -1,11 +1,15 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import { BookOpenText, Bookmark, Heart } from '@lucide/vue'
+import { isDemo } from '../config'
 import { useCommunityStore } from '../stores/community'
-import LegacyActivity from '../components/LegacyActivity.vue'
 import AvatarEditor from '../components/AvatarEditor.vue'
 import ExploreAside from '../components/ExploreAside.vue'
 
 const store = useCommunityStore()
+const LegacyActivity = isDemo
+  ? null
+  : defineAsyncComponent(() => import('../components/LegacyActivity.vue'))
 </script>
 <template>
   <div v-if="store.user" class="layout">
@@ -14,10 +18,10 @@ const store = useCommunityStore()
         <AvatarEditor :key="store.user.id" :avatar="store.user.avatar" />
         <div>
           <h1 :title="store.user.name">{{ store.user.name }}</h1>
-          <p>已分享 {{ store.user.posts.length }} 篇面经</p>
+          <p>{{ isDemo ? '本机保存' : '已分享' }} {{ store.user.posts.length }} 篇面经</p>
         </div>
       </section>
-      <LegacyActivity :key="store.user.id" :account="store.user" />
+      <LegacyActivity v-if="LegacyActivity" :key="store.user.id" :account="store.user" />
       <section class="library">
         <nav class="tabs" aria-label="个人主页栏目">
           <RouterLink to="/me"

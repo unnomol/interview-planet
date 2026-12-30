@@ -2,17 +2,12 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { interviews, type Interview } from '../data/interviews'
 import { authenticate, endSession } from '../api/auth'
-import {
-  deletePost,
-  getCommunity,
-  publish,
-  setReaction,
-  uploadAvatar,
-  type Counts,
-  type Draft,
-  type Reaction,
-  type Viewer,
-} from '../api/community'
+import type { Counts, Draft, Reaction, Viewer } from '../api/community'
+import * as server from '../api/community'
+import * as demo from '../api/demo'
+import { isDemo } from '../config'
+
+const { deletePost, getCommunity, publish, setReaction, uploadAvatar } = isDemo ? demo : server
 
 export const useCommunityStore = defineStore('community', () => {
   const viewer = ref<Viewer | null>(null)
@@ -50,6 +45,7 @@ export const useCommunityStore = defineStore('community', () => {
   }
 
   async function signIn(mode: 'login' | 'register', name: string, password: string) {
+    if (isDemo) return
     const account = await authenticate(mode, name, password)
     revision++
     viewer.value = { ...account, likes: [], favorites: [] }
@@ -58,6 +54,7 @@ export const useCommunityStore = defineStore('community', () => {
   }
 
   async function logout() {
+    if (isDemo) return
     await endSession()
     revision++
     viewer.value = null

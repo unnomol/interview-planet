@@ -8,24 +8,36 @@ async function attachApi(server: ViteDevServer | PreviewServer) {
   server.httpServer?.once('close', api.close)
 }
 
-export default defineConfig({
-  plugins: [
-    vue(),
-    { name: 'planet-api', configureServer: attachApi, configurePreviewServer: attachApi },
-  ],
-  server: {
-    fs: {
-      deny: [
-        '.env',
-        '.env.*',
-        '*.{crt,pem}',
-        '**/.git/**',
-        '.node-path',
-        '**/server/**',
-        '**/*.sqlite*',
-        '**/*.log',
-      ],
+export default defineConfig(({ mode }) => {
+  const pages = mode === 'pages'
+  return {
+    base: pages ? '/interview-planet/' : '/',
+    build: { outDir: pages ? 'dist-pages' : 'dist' },
+    plugins: [
+      vue(),
+      pages
+        ? {
+            name: 'static-pages',
+            generateBundle() {
+              this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })
+            },
+          }
+        : { name: 'planet-api', configureServer: attachApi, configurePreviewServer: attachApi },
+    ],
+    server: {
+      fs: {
+        deny: [
+          '.env',
+          '.env.*',
+          '*.{crt,pem}',
+          '**/.git/**',
+          '.node-path',
+          '**/server/**',
+          '**/*.sqlite*',
+          '**/*.log',
+        ],
+      },
+      watch: { ignored: ['**/server/data/**'] },
     },
-    watch: { ignored: ['**/server/data/**'] },
-  },
+  }
 })

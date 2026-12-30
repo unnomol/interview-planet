@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineAsyncComponent, onMounted, onUnmounted } from 'vue'
+import { defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useCommunityStore } from './stores/community'
 import SiteHeader from './components/SiteHeader.vue'
@@ -7,6 +7,7 @@ import SiteHeader from './components/SiteHeader.vue'
 const route = useRoute()
 const router = useRouter()
 const store = useCommunityStore()
+const content = ref<HTMLElement>()
 const WriteDialog = defineAsyncComponent(() => import('./components/WriteDialog.vue'))
 
 // 切回标签页时，同步其他标签页里的登录与退出操作。
@@ -28,10 +29,11 @@ onUnmounted(() => document.removeEventListener('visibilitychange', syncAccount))
 </script>
 
 <template>
-  <a class="skip" href="#page-content">跳到正文</a>
+  <a class="skip" href="#page-content" @click.prevent="content?.focus()">跳到正文</a>
   <SiteHeader />
   <main
     id="page-content"
+    ref="content"
     tabindex="-1"
     :class="{ 'container inner': route.name !== 'home' && !route.meta.authPage }"
   >

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { logoUrl } from '../config'
 import type { Interview } from '../data/interviews'
 import PostCover from './PostCover.vue'
 import PostByline from './PostByline.vue'
@@ -28,7 +29,7 @@ defineProps<{ posts: Interview[] }>()
     </div>
   </article>
   <div v-if="!posts.length" class="empty panel">
-    <img src="/planet.svg?v=2" alt="" />
+    <img :src="logoUrl" alt="" />
     <slot>
       <p>这里还没有面经</p>
       <RouterLink to="/">去面经广场看看</RouterLink>
