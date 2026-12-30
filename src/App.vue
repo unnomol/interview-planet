@@ -14,13 +14,21 @@ const WriteDialog = defineAsyncComponent(() => import('./components/WriteDialog.
 // 切回标签页时，同步其他标签页里的登录与退出操作。
 async function syncAccount() {
   if (document.hidden || !store.ready) return
+  const wasSignedIn = !!store.user
   try {
     await store.refreshSession()
   } catch {
     return
   }
-  if (!store.user && (route.meta.requiresLogin || route.query.write === '1')) {
-    await router.replace({ name: 'login', query: { redirect: route.fullPath } })
+  if (
+    !store.user &&
+    !route.meta.authPage &&
+    (wasSignedIn || route.meta.requiresLogin || route.query.write === '1')
+  ) {
+    await router.replace({
+      name: 'login',
+      query: { redirect: route.fullPath, expired: wasSignedIn ? '1' : undefined },
+    })
   } else if (!isDemo && store.user && route.meta.authPage) {
     await router.replace('/me')
   }

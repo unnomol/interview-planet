@@ -1,7 +1,10 @@
 import { dirname, resolve } from 'node:path'
 import process from 'node:process'
+import library from '../src/data/interviewLibrary.json' with { type: 'json' }
 import { jobs, types } from '../src/data/catalog.js'
 import { photo, removeUpload, saveImage, serveImages } from './images.js'
+
+const libraryIds = new Set(library.rows.map(({ id }) => 'library-' + id))
 
 function validPostId(id) {
   return typeof id === 'string' && /^[1-9]\d{0,14}$/.test(id)
@@ -66,18 +69,26 @@ export function mountCommunity(app, db, currentUser) {
   const allPosts = db.prepare(postQuery + ' ORDER BY p.id DESC')
   const onePost = db.prepare(postQuery + ' WHERE p.id = ?')
   const activity = db.prepare(`
-    SELECT CAST(post_id AS TEXT) AS id, kind FROM reactions WHERE user_id = ? ORDER BY reactions.id DESC
+    SELECT CAST(post_id AS TEXT) AS id, kind, id AS position FROM reactions WHERE user_id = ?
+    UNION ALL
+    SELECT post_id, kind, id FROM library_reactions WHERE user_id = ?
+    ORDER BY position DESC
   `)
   const totals = db.prepare(`
     SELECT post_id, SUM(kind = 'likes') AS likes, SUM(kind = 'favorites') AS favorites
     FROM reactions GROUP BY post_id
+    UNION ALL
+    SELECT post_id, SUM(kind = 'likes'), SUM(kind = 'favorites')
+    FROM library_reactions GROUP BY post_id
   `)
   app.get('/community', (req, res) => {
     const user = currentUser(res)
     if (user) {
       user.likes = []
       user.favorites = []
-      for (const { kind, id } of activity.all(user.id)) user[kind].push(id)
+      for (const { kind, id } of activity.all(user.id, user.id)) {
+        if (validPostId(id) || libraryIds.has(id)) user[kind].push(id)
+      }
     }
     const counts = Object.fromEntries(
       totals.all().map(({ post_id, likes, favorites }) => [post_id, { likes, favorites }]),
@@ -131,21 +142,38 @@ export function mountCommunity(app, db, currentUser) {
     res.status(204).end()
   })
 
-  const add = db.prepare(`
-    INSERT INTO reactions (user_id, post_id, kind) VALUES (?, ?, ?)
-    ON CONFLICT(user_id, post_id, kind) DO NOTHING
-  `)
-  const remove = db.prepare('DELETE FROM reactions WHERE user_id = ? AND post_id = ? AND kind = ?')
-  const total = db.prepare('SELECT COUNT(*) AS count FROM reactions WHERE post_id = ? AND kind = ?')
+  // 在同一条写语句里分配两张表共用的顺序号，保证个人页按最近操作排序。
+  function reactionQueries(table) {
+    return {
+      add: db.prepare(`
+        INSERT INTO ${table} (id, user_id, post_id, kind)
+        VALUES (MAX(COALESCE((SELECT MAX(id) FROM reactions), 0),
+                    COALESCE((SELECT MAX(id) FROM library_reactions), 0)) + 1, ?, ?, ?)
+        ON CONFLICT(user_id, post_id, kind) DO NOTHING
+      `),
+      remove: db.prepare(`DELETE FROM ${table} WHERE user_id = ? AND post_id = ? AND kind = ?`),
+      total: db.prepare(`SELECT COUNT(*) AS count FROM ${table} WHERE post_id = ? AND kind = ?`),
+    }
+  }
+  const plazaActions = reactionQueries('reactions')
+  const libraryActions = reactionQueries('library_reactions')
   app.post('/reactions', requireUser, (req, res) => {
     const { id, kind, active } = req.body ?? {}
-    if (!validPostId(id) || !['likes', 'favorites'].includes(kind) || typeof active !== 'boolean') {
+    const imported = typeof id === 'string' && /^library-\d+$/.test(id)
+    if (
+      (!validPostId(id) && !imported) ||
+      !['likes', 'favorites'].includes(kind) ||
+      typeof active !== 'boolean'
+    ) {
       return res.status(400).json({ message: '请指定帖子和操作' })
     }
-    if (!exists.get(id)) return res.status(404).json({ message: '这篇面经不存在' })
-    const action = active ? add : remove
+    if (imported ? !libraryIds.has(id) : !exists.get(id)) {
+      return res.status(404).json({ message: '这篇面经不存在' })
+    }
+    const actions = imported ? libraryActions : plazaActions
+    const action = active ? actions.add : actions.remove
     action.run(res.locals.user.id, id, kind)
-    res.json(total.get(id, kind))
+    res.json(actions.total.get(id, kind))
   })
 
   const oldAvatar = db.prepare('SELECT avatar_url FROM users WHERE id = ?')

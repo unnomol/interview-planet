@@ -21,7 +21,7 @@ test('演示版拒绝无效密码，退出后须用原密码重新登录', async
   assert.ok(!('proof' in session.user))
   await assert.rejects(authenticate('register', '星球访客a', testPassword()), /已注册/)
   await endSession()
-  await assert.rejects(setReaction(account.id, '1', 'likes', true), /已切换/)
+  await assert.rejects(setReaction(account.id, '1', 'likes', true), /登录已失效/)
   await assert.rejects(authenticate('login', nickname, testPassword()), /密码不正确/)
   assert.equal((await getCommunity()).user, null)
   assert.deepEqual(await authenticate('login', nickname, password), account)
@@ -33,6 +33,8 @@ test('切换体验账号须验证密码，喜欢和收藏按账号保留', async
   const first = await authenticate('register', '测试一号', password)
   await setReaction(first.id, '1', 'likes', true)
   await setReaction(first.id, '2', 'favorites', true)
+  await setReaction(first.id, 'library-40977', 'likes', true)
+  await setReaction(first.id, 'library-40977', 'favorites', true)
   const second = await authenticate('register', '测试二号', testPassword())
   await assert.rejects(authenticate('login', first.name, testPassword()), /密码不正确/)
   assert.deepEqual((await getCommunity()).user, { ...second, likes: [], favorites: [] })
@@ -40,6 +42,10 @@ test('切换体验账号须验证密码，喜欢和收藏按账号保留', async
   assert.equal(await setReaction(second.id, '1', 'likes', true), 2)
   await setReaction(second.id, '3', 'favorites', true)
   await authenticate('login', first.name, password)
-  assert.deepEqual((await getCommunity()).user, { ...first, likes: ['1'], favorites: ['2'] })
+  assert.deepEqual((await getCommunity()).user, {
+    ...first,
+    likes: ['library-40977', '1'],
+    favorites: ['library-40977', '2'],
+  })
   await endSession()
 })

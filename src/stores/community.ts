@@ -1,4 +1,6 @@
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
+import type { LibraryData } from '../data/library'
+import { asLibraryPost, mergeFeed, type FeedPost } from '../data/feed'
 import { defineStore } from 'pinia'
 import { interviews, type Interview } from '../data/interviews'
 import { authenticate, endSession } from '../api/auth'
@@ -10,6 +12,12 @@ import { isDemo } from '../config'
 const { deletePost, getCommunity, publish, setReaction, uploadAvatar } = isDemo ? demo : server
 
 export const useCommunityStore = defineStore('community', () => {
+  // 只有展示收录文章的页面需要下载全文。列表渲染前由路由等待首次加载。
+  const library = shallowRef<LibraryData>()
+  async function loadLibrary() {
+    if (!library.value) library.value = (await import('../data/library')).library
+  }
+  const imported = computed(() => library.value?.rows.map(asLibraryPost) ?? [])
   const viewer = ref<Viewer | null>(null)
   const ready = ref(false)
   const demoNicknames = ref<string[]>([])
@@ -18,17 +26,19 @@ export const useCommunityStore = defineStore('community', () => {
   const counts = ref<Counts>({})
 
   // 每次从原始示例计数和服务端增量计算，避免登录或重复刷新时累加。
-  const posts = computed(() =>
-    [...published.value, ...interviews].map((post) => {
-      const totals = counts.value[post.id]
-      if (!totals) return post
-      return {
-        ...post,
-        likes: post.likes + totals.likes,
-        favorites: post.favorites + totals.favorites,
-      }
-    }),
-  )
+  function withCounts<T extends FeedPost>(post: T): T {
+    const totals = counts.value[post.id]
+    if (!totals) return post
+    return {
+      ...post,
+      likes: post.likes + totals.likes,
+      favorites: post.favorites + totals.favorites,
+    }
+  }
+  const posts = computed(() => [...published.value, ...interviews].map(withCounts))
+  const libraryPosts = computed(() => imported.value.map(withCounts))
+  const feed = computed(() => mergeFeed(posts.value, libraryPosts.value))
+  const byId = computed(() => new Map(feed.value.map((post) => [post.id, post])))
   const user = computed(() => {
     const profile = viewer.value
     if (!profile) return null
@@ -71,7 +81,7 @@ export const useCommunityStore = defineStore('community', () => {
     if (!profile) return
     const active = !profile[kind].includes(id)
     const count = await setReaction(profile.id, id, kind, active)
-    if (viewer.value?.id !== profile.id || !posts.value.some((post) => post.id === id)) return
+    if (viewer.value?.id !== profile.id || !byId.value.has(id)) return
     revision++
     const list = viewer.value[kind].filter((item) => item !== id)
     viewer.value[kind] = active ? [id, ...list] : list
@@ -120,6 +130,11 @@ export const useCommunityStore = defineStore('community', () => {
   return {
     user,
     posts,
+    library,
+    loadLibrary,
+    libraryPosts,
+    feed,
+    byId,
     ready,
     demoNicknames,
     persistent,

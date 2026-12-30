@@ -86,7 +86,7 @@ async function save() {
         @click="picker?.click()"
       >
         <Upload :size="17" aria-hidden="true" />
-        {{ reading ? '正在读取…' : photo ? '重新选择' : '从电脑选择照片' }}
+        {{ reading ? '正在读取…' : photo ? '重新选择' : '选择照片' }}
       </button>
       <button class="primary" :disabled="!photo || reading || saving" @click="save">
         {{ saving ? '保存中…' : '保存头像' }}
@@ -198,5 +198,53 @@ p {
 .choose:hover {
   background: var(--tint);
   color: var(--primary);
+}
+
+@media (max-width: 620px) {
+  .trigger :deep(.avatar) {
+    max-width: 66px;
+    max-height: 66px;
+  }
+  .badge {
+    width: 27px;
+    height: 27px;
+  }
+  dialog {
+    padding: 15px 17px 18px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions button {
+    padding: 0 6px;
+    height: 44px;
+  }
+  .close {
+    padding: 11px;
+    margin-right: -7px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  .preview {
+    margin: 17px auto 23px;
+  }
+}
+@media (max-height: 460px) {
+  dialog {
+    padding-block: 12px;
+  }
+  .preview,
+  .preview :deep(.avatar) {
+    max-width: 78px;
+    max-height: 78px;
+    margin: 6px auto 12px;
+  }
+  .preview :deep(.avatar) {
+    margin: 0;
+  }
+  .actions {
+    margin-top: 12px;
+  }
 }
 </style>

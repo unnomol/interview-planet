@@ -89,4 +89,56 @@ p {
   background: var(--tint);
   color: var(--primary);
 }
+
+@media (max-width: 620px) {
+  .profile {
+    padding: 26px 20px;
+    gap: 17px;
+    background-image:
+      linear-gradient(90deg, #11142ac4, #11142a91 61%, transparent 96%), url('../assets/orbit.webp');
+    background-position: 38% center;
+    margin-bottom: 3px;
+  }
+  .profile > div {
+    min-width: 0;
+  }
+  h1 {
+    max-width: min(48vw, 220px);
+    font-size: 21px;
+    margin-bottom: 5px;
+  }
+  p {
+    font-size: 13px;
+  }
+  .tabs {
+    justify-content: space-between;
+    gap: 4px;
+    padding-inline: 0;
+    height: 54px;
+    margin-bottom: 13px;
+  }
+  .tabs > a {
+    font-size: clamp(13px, 3.65vw, 15px);
+    gap: 5px;
+  }
+  .tabs span {
+    font-size: 11px;
+    padding-inline: 5px;
+    line-height: 19px;
+  }
+}
+@media (max-width: 430px) {
+  .tabs svg {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .tabs > a {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .tabs span {
+    padding-inline: 3px;
+  }
+}
 </style>

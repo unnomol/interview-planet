@@ -169,4 +169,19 @@ p {
 .buttons button:hover:not(:disabled) {
   filter: brightness(1.12);
 }
+@media (max-width: 620px) {
+  dialog {
+    padding: 20px 18px;
+  }
+  .trigger,
+  .buttons button {
+    min-height: 44px;
+  }
+  .buttons button {
+    flex: 1;
+  }
+  h2 {
+    font-size: 18px;
+  }
+}
 </style>

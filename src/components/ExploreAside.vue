@@ -208,4 +208,36 @@ li small {
     gap: 9px;
   }
 }
+
+@media (min-width: 670px) and (max-width: 979px) {
+  aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .companies {
+    row-gap: 19px;
+  }
+}
+@media (max-width: 979px) {
+  aside {
+    gap: 12px;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  section {
+    min-width: 0;
+    padding: 14px 16px;
+  }
+  .refresh {
+    min-height: 40px;
+  }
+  li a {
+    height: 44px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  ol {
+    margin-top: 4px;
+  }
+}
 </style>

@@ -9,6 +9,7 @@ declare module 'vue-router' {
     title?: string
     requiresLogin?: boolean
     authPage?: boolean
+    needsLibrary?: boolean
   }
 }
 
@@ -21,7 +22,7 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: () => import('./views/HomeView.vue'),
-      meta: { title: '面经广场' },
+      meta: { title: '面经广场', needsLibrary: true },
     },
     {
       path: '/interview/:id',
@@ -32,14 +33,13 @@ const router = createRouter({
     {
       path: '/library',
       name: 'library',
-      component: () => import('./views/LibraryView.vue'),
-      meta: { title: '面经库' },
+      redirect: (to) => ({ name: 'home', query: { ...to.query, source: 'library' } }),
     },
     {
       path: '/library/:id',
       name: 'library-detail',
       component: () => import('./views/LibraryDetailView.vue'),
-      meta: { title: '面经详情' },
+      meta: { title: '面经详情', needsLibrary: true },
     },
     {
       path: '/me',
@@ -56,13 +56,13 @@ const router = createRouter({
           path: 'favorites',
           name: 'favorites',
           component: () => import('./views/MyList.vue'),
-          meta: { title: '我的收藏' },
+          meta: { title: '我的收藏', needsLibrary: true },
         },
         {
           path: 'likes',
           name: 'likes',
           component: () => import('./views/MyList.vue'),
-          meta: { title: '我的喜欢' },
+          meta: { title: '我的喜欢', needsLibrary: true },
         },
       ],
     },
@@ -89,6 +89,7 @@ const router = createRouter({
 
 router.beforeEach(async (to, from) => {
   const store = useCommunityStore()
+  const wasSignedIn = !!store.user
   const protectedPage = to.meta.requiresLogin || (!to.meta.authPage && to.query.write === '1')
   if (!store.ready || protectedPage || to.meta.authPage || to.path !== from.path) {
     try {
@@ -99,10 +100,17 @@ router.beforeEach(async (to, from) => {
       return
     }
   }
-  if (!store.user && protectedPage) {
-    return { name: 'login', query: { redirect: to.fullPath } }
+  if (!store.user && (protectedPage || (wasSignedIn && !to.meta.authPage))) {
+    return {
+      name: 'login',
+      query: { redirect: to.fullPath, expired: wasSignedIn ? '1' : undefined },
+    }
   }
   if (!isDemo && store.user && to.meta.authPage) return { name: 'mine' }
+})
+
+router.beforeResolve(async (to) => {
+  if (to.meta.needsLibrary) await useCommunityStore().loadLibrary()
 })
 
 router.afterEach((to) => {

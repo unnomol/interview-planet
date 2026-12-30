@@ -81,6 +81,17 @@ export function openDatabase(
     ) STRICT;
     CREATE INDEX IF NOT EXISTS reactions_post ON reactions(post_id, kind);
     CREATE INDEX IF NOT EXISTS reactions_user ON reactions(user_id, id DESC);
+
+    -- 收录文章保留独立编号，不占用用户发帖的主键，也不改动已有互动记录。
+    CREATE TABLE IF NOT EXISTS library_reactions (
+      id INTEGER PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      post_id TEXT NOT NULL CHECK (post_id GLOB 'library-[0-9]*'),
+      kind TEXT NOT NULL CHECK (kind IN ('likes', 'favorites')),
+      UNIQUE(user_id, post_id, kind)
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS library_reactions_post ON library_reactions(post_id, kind);
+    CREATE INDEX IF NOT EXISTS library_reactions_user ON library_reactions(user_id, id DESC);
   `)
   return db
 }

@@ -70,7 +70,6 @@ async function save() {
         <label
           >标题<input
             v-model.trim="form.title"
-            autofocus
             required
             pattern=".*\S.*"
             maxlength="48"
@@ -126,9 +125,7 @@ async function save() {
             <img v-if="photo" :src="preview" alt="已选封面预览" />
             <span v-else class="photo-icon"><ImagePlus :size="22" aria-hidden="true" /></span>
             <span class="photo-text">
-              <strong>{{
-                reading ? '正在读取图片…' : photo ? '更换封面' : '从电脑选择封面'
-              }}</strong>
+              <strong>{{ reading ? '正在读取图片…' : photo ? '更换封面' : '选择封面照片' }}</strong>
               <small id="photo-hint" :title="photo?.name">
                 {{
                   photo?.name ||
@@ -320,5 +317,104 @@ small {
 }
 .actions button:first-child:hover {
   color: var(--primary);
+}
+
+@media (max-width: 680px) {
+  dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - 10px);
+    margin: auto 0 0;
+    padding: 0 max(18px, env(safe-area-inset-right), env(safe-area-inset-left))
+      max(12px, env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    scroll-padding-block: 64px 82px;
+  }
+  .heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #1c1f35;
+    padding: 7px 0;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .heading button {
+    padding: 11px;
+    margin-right: -9px;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  .fields label:first-child {
+    grid-column: 1/-1;
+  }
+  label {
+    margin-bottom: 12px;
+  }
+  p {
+    margin: 0 0 13px;
+    font-size: 13px;
+  }
+  input:not([type='file']),
+  textarea,
+  select {
+    font-size: 16px;
+    margin-top: 6px;
+    padding: 8px 10px;
+  }
+  textarea {
+    min-height: 92px;
+    height: clamp(92px, 16dvh, 153px);
+  }
+  .choose {
+    gap: 10px;
+    padding: 11px;
+  }
+  .choose:has(img) {
+    padding-right: 47px;
+  }
+  .choose img,
+  .photo-icon {
+    width: 50px;
+    height: 46px;
+  }
+  .photo-text small {
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .remove {
+    padding: 10px;
+    right: 8px;
+  }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 0 2px;
+    margin-top: 4px;
+    background: var(--surface);
+    gap: 12px;
+  }
+  .actions button {
+    height: 44px;
+  }
+  .actions button:first-child {
+    flex: 1;
+  }
+  .actions .primary {
+    flex: 2;
+  }
+}
+@media (max-height: 480px) {
+  dialog {
+    max-height: calc(100dvh - 10px);
+  }
+  .heading,
+  .actions {
+    position: static;
+  }
 }
 </style>

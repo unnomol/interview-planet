@@ -1,28 +1,31 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowLeft, Eye, Heart } from '@lucide/vue'
+import { ArrowLeft } from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
 import ExploreAside from '../components/ExploreAside.vue'
 import UserAvatar from '../components/UserAvatar.vue'
-import { library } from '../data/library'
-import { compactCount, formatDate } from '../utils/display'
+import { useCommunityStore } from '../stores/community'
+import PostActions from '../components/PostActions.vue'
+import { formatDate } from '../utils/display'
 
 const route = useRoute()
 const router = useRouter()
-const article = computed(() => library.rows.find((item) => item.id === route.params.id))
+const store = useCommunityStore()
+const post = computed(() => store.libraryPosts.find((item) => item.article.id === route.params.id))
+const article = computed(() => post.value?.article)
 
 function goBack() {
   if (window.history.state?.back) router.back()
-  else router.push({ name: 'library' })
+  else router.push({ name: 'home', query: { source: 'library' } })
 }
 </script>
 
 <template>
   <div class="layout">
-    <article v-if="article" class="panel article">
+    <article v-if="article && post && store.library" class="panel article">
       <div class="toprow">
         <button class="back" @click="goBack">
-          <ArrowLeft aria-hidden="true" :size="17" />返回面经库
+          <ArrowLeft aria-hidden="true" :size="17" />返回
         </button>
         <span class="source-tag">面经库 · 原文 #{{ article.id }}</span>
       </div>
@@ -32,23 +35,18 @@ function goBack() {
         <strong>{{ article.creator }}</strong>
         <span>{{ formatDate(article.createdAt) }}</span>
       </div>
-      <div class="stats">
-        <span :title="article.views + ' 次浏览'"
-          ><Eye :size="16" aria-hidden="true" />{{ compactCount(article.views) }} 次浏览</span
-        >
-        <span :title="article.likes + ' 个赞'"
-          ><Heart :size="16" aria-hidden="true" />{{ compactCount(article.likes) }} 个赞</span
-        >
-      </div>
+      <div class="stats"><PostActions :post="post" /></div>
       <div class="content">{{ article.content }}</div>
       <footer>
         <p>
           本文来自
           {{
-            library.source.name
+            store.library.source.name
           }}，版权归原作者所有，内容仅代表原作者观点。面经库只做收录和格式整理。
         </p>
-        <a :href="library.source.url" target="_blank" rel="noopener noreferrer">查看接口来源</a>
+        <a :href="store.library.source.url" target="_blank" rel="noopener noreferrer"
+          >查看接口来源</a
+        >
       </footer>
     </article>
     <section v-else class="panel empty">
@@ -131,11 +129,7 @@ h1 {
   color: var(--muted);
   font-size: 13px;
 }
-.stats span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+
 .content {
   margin-top: 23px;
   color: var(--body);
@@ -171,6 +165,55 @@ footer a:hover {
   footer {
     flex-direction: column;
     gap: 8px;
+  }
+}
+
+@media (max-width: 620px) {
+  .article {
+    padding: 6px 16px 17px;
+  }
+  .back {
+    min-height: 44px;
+  }
+  .toprow {
+    gap: 5px;
+  }
+  h1 {
+    margin: 6px 0 14px;
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  .byline {
+    gap: 8px;
+  }
+  .byline strong {
+    max-width: 35%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .byline span {
+    font-size: 12px;
+  }
+  .stats {
+    margin-top: 7px;
+    padding-bottom: 3px;
+  }
+  .stats :deep(.post-actions) {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .content {
+    margin-top: 16px;
+    line-height: 1.9;
+    font-size: 15.5px;
+  }
+  footer {
+    margin-top: 19px;
+    padding-top: 14px;
+  }
+  footer a {
+    padding-block: 6px;
   }
 }
 </style>

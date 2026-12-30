@@ -115,4 +115,21 @@ dialog img {
   background: var(--tint);
   color: var(--primary);
 }
+@media (max-width: 620px) {
+  dialog {
+    max-width: calc(100vw - 18px);
+    max-height: 95dvh;
+  }
+  dialog img {
+    max-height: calc(95dvh - 76px);
+  }
+  .caption {
+    min-width: min(320px, 85vw);
+    padding: 8px 10px 8px 14px;
+    font-size: 13px;
+  }
+  .caption button {
+    padding: 12px;
+  }
+}
 </style>

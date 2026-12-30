@@ -106,6 +106,9 @@ async function enter() {
         <p v-else>
           {{ registering ? '注册成功后将自动登录。' : '登录后可在个人主页查看收藏和喜欢。' }}
         </p>
+        <div v-if="route.query.expired === '1' && !registering" role="status" class="expired">
+          登录已失效，请重新登录后继续。
+        </div>
         <VanForm :key="route.path" :disabled="pending" @submit="enter" @failed="onFailed">
           <div v-if="errors.length" role="alert" class="validation">
             请检查
@@ -341,6 +344,13 @@ label {
   outline: 3px solid #b5abff;
   outline-offset: 4px;
 }
+.expired {
+  border-radius: 9px;
+  background: var(--tint);
+  color: #d1c5ff;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
 .auth-error,
 .validation {
   background: #f36d8c12;
@@ -378,6 +388,85 @@ label {
   }
   .form-area p {
     margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 979px) {
+  .form-area {
+    margin: 0;
+    max-width: 100%;
+  }
+  .auth {
+    background-position: 30% center;
+  }
+}
+@media (max-width: 740px) {
+  .auth {
+    align-items: flex-start;
+    padding: clamp(80px, 22svh, 210px) 0 calc(36px + env(safe-area-inset-bottom));
+    background:
+      linear-gradient(180deg, transparent 90px, #07091a55 200px, #090b15 410px),
+      #090b15 url('../assets/journey.webp') 17% top / auto 435px no-repeat;
+  }
+  .container {
+    justify-content: center;
+  }
+  .form-area {
+    padding: 26px clamp(18px, 5.8vw, 34px);
+    border-radius: 18px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .form-area p {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .van-cell {
+    font-size: 16px;
+    padding-inline: 12px;
+  }
+  .van-cell :deep(input) {
+    font-size: 16px;
+  }
+  .van-cell :deep(input::placeholder) {
+    font-size: 14px;
+  }
+  .reveal {
+    padding: 10px;
+    margin: -6px;
+  }
+  .switch {
+    margin-top: 12px;
+  }
+  .switch a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .account-label select {
+    max-width: 58%;
+  }
+}
+@media (max-width: 740px) and (max-height: 740px) {
+  .auth {
+    padding-top: clamp(18px, 10svh, 75px);
+  }
+  .form-area {
+    padding-block: 20px 12px;
+  }
+  .form-area p {
+    margin-bottom: 16px;
+  }
+  label {
+    margin-top: 14px;
+  }
+  .van-button {
+    margin-top: 19px;
+  }
+}
+@media (max-height: 480px) {
+  .auth {
+    padding-block: 14px;
   }
 }
 </style>

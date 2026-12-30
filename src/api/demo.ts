@@ -12,6 +12,7 @@ interface DemoState {
 type OldDemo = Pick<Viewer, 'avatar' | Reaction> & { posts: Omit<DemoPost, 'authorId'>[] }
 
 export class DemoError extends Error {}
+export class ExpiredSessionError extends DemoError {}
 
 function restore(value?: DemoState | OldDemo): DemoState {
   if (!value) return { accounts: [], activeId: null, posts: [] }
@@ -64,6 +65,7 @@ async function withState<T>(run: (state: DemoState) => T, readOnly = false): Pro
 
 function requireUser(state: DemoState, id: number) {
   const user = state.accounts.find((account) => account.id === id)
+  if (state.activeId === null) throw new ExpiredSessionError('登录已失效，请重新登录')
   if (!user || state.activeId !== id) throw new DemoError('本机账号已切换，请刷新后重试')
   return user
 }

@@ -146,4 +146,58 @@ footer {
   margin-top: 32px;
   border-top: 1px solid var(--border);
 }
+
+@media (max-width: 620px) {
+  article {
+    padding: 6px 16px 11px;
+  }
+  .back {
+    min-height: 44px;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 5px 0 18px;
+    margin-bottom: 17px;
+  }
+  .intro :deep(.cover) {
+    overflow: hidden;
+    border-radius: 11px;
+    background: #090c18;
+  }
+  .intro :deep(.cover > img) {
+    max-height: clamp(185px, 58vw, 280px);
+    width: 100%;
+    object-fit: contain;
+  }
+  h1 {
+    font-size: 21px;
+    line-height: 1.42;
+    margin: 12px 0;
+  }
+  h2 {
+    font-size: 18px;
+    margin: 21px 0 8px;
+    gap: 8px;
+  }
+  p {
+    line-height: 1.9;
+    font-size: 15.5px;
+  }
+  .credit {
+    flex-wrap: wrap;
+    gap: 4px 7px;
+    font-size: 12px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    align-items: center;
+    padding-top: 9px;
+    margin-top: 18px;
+  }
+  footer .back {
+    font-size: 13px;
+  }
+}
 </style>

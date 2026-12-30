@@ -10,9 +10,7 @@ const posts = computed(() => {
   if (!store.user) return []
   if (route.name === 'mine') return store.user.posts
   const ids = route.name === 'favorites' ? store.user.favorites : store.user.likes
-  return store.posts
-    .filter((post) => ids.includes(post.id))
-    .sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
+  return ids.flatMap((id) => store.byId.get(id) ?? [])
 })
 </script>
 <template>

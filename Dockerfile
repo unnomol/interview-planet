@@ -21,7 +21,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/server ./server
-COPY --from=build /app/src/data/catalog.js ./src/data/catalog.js
+COPY --from=build /app/src/data/catalog.js /app/src/data/interviewLibrary.json ./src/data/
 
 EXPOSE 3000
 VOLUME ["/data"]

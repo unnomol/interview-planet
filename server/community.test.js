@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import process from 'node:process'
 import { DatabaseSync } from 'node:sqlite'
 import sharp from 'sharp'
+import library from '../src/data/interviewLibrary.json' with { type: 'json' }
 import { serve } from './test-service.js'
 
 const alice = { username: '面经作者', password: randomBytes(16).toString('hex') }
@@ -287,4 +288,32 @@ test('删除事务失败时保留原帖和封面，提交后若服务中断则�
   await restart()
   assert.equal(existsSync(filename), false)
   assert.deepEqual((await request('/community')).data.posts, [])
+})
+
+test('广场和面经库互动共用时间顺序，保留账号隔离并校验收录编号', async (t) => {
+  const { request, restart } = await fixture(t)
+  const first = (await request('register', alice)).cookie
+  const second = (await request('register', bob)).cookie
+  const article = 'library-' + library.rows[0].id
+  const react = (id, cookie, kind = 'likes', active = true) =>
+    request('/reactions', { id, kind, active }, cookie)
+  assert.equal((await react(article)).status, 401)
+  assert.equal((await react('library-99999999', first)).status, 404)
+  assert.equal((await react('library-bad-id', first)).status, 400)
+  assert.equal((await react('2', first)).data.count, 1)
+  assert.equal((await react(article, first)).data.count, 1)
+  assert.equal((await react('1', first)).data.count, 1)
+  assert.equal((await react(article, first)).data.count, 1)
+  assert.equal((await react(article, first, 'favorites')).data.count, 1)
+  assert.equal((await react(article, second)).data.count, 2)
+  assert.deepEqual((await request('/community', undefined, second)).data.user.favorites, [])
+  await request('logout', {}, first)
+  await restart()
+  const returned = (await request('login', alice)).cookie
+  const { user, counts } = (await request('/community', undefined, returned)).data
+  assert.deepEqual(user.likes, ['1', article, '2'])
+  assert.deepEqual(user.favorites, [article])
+  assert.deepEqual(counts[article], { likes: 2, favorites: 1 })
+  assert.equal((await react(article, returned, 'likes', false)).data.count, 1)
+  assert.deepEqual((await request('/community', undefined, returned)).data.user.likes, ['1', '2'])
 })

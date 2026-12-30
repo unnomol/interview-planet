@@ -45,4 +45,16 @@ defineProps<{ post: Interview }>()
     padding-inline: 8px;
   }
 }
+
+@media (max-width: 620px) {
+  .tags {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tags span {
+    font-size: 12px;
+    line-height: 23px;
+    padding-inline: 8px;
+  }
+}
 </style>

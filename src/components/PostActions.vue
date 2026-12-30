@@ -5,10 +5,11 @@ import { Bookmark, Eye, Heart } from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import { useCommunityStore } from '../stores/community'
-import type { Interview } from '../data/interviews'
+import type { FeedPost } from '../data/feed'
+import { compactCount } from '../utils/display'
 import DeletePost from './DeletePost.vue'
 
-defineProps<{ post: Interview }>()
+defineProps<{ post: FeedPost }>()
 const actions = [
   { key: 'likes', label: '喜欢', icon: Heart },
   { key: 'favorites', label: '收藏', icon: Bookmark },
@@ -40,15 +41,11 @@ async function toggle(key: 'likes' | 'favorites', label: string, id: string) {
     pending[key] = false
   }
 }
-
-function count(n: number) {
-  return n >= 10000 ? (n / 10000).toFixed(1) + '万' : n.toLocaleString('en-US')
-}
 </script>
 <template>
   <div class="post-actions">
     <span :title="post.views + ' 次浏览'"
-      ><Eye aria-hidden="true" :size="18" />{{ count(post.views) }}</span
+      ><Eye aria-hidden="true" :size="18" />{{ compactCount(post.views) }}</span
     >
     <button
       v-for="action in actions"
@@ -61,10 +58,11 @@ function count(n: number) {
       @click="toggle(action.key, action.label, post.id)"
     >
       <component :is="action.icon" aria-hidden="true" :size="18" />
-      {{ count(post[action.key]) }}
+      {{ compactCount(post[action.key]) }}
     </button>
     <DeletePost
       v-if="
+        !('article' in post) &&
         store.user &&
         store.user.id === post.authorId &&
         (route.name === 'mine' || route.name === 'detail')
@@ -110,6 +108,33 @@ button[aria-pressed='true'] svg {
 @media (max-width: 1100px) {
   .post-actions {
     gap: 14px;
+  }
+}
+
+@media (max-width: 979px) {
+  .post-actions {
+    gap: 17px;
+  }
+  .post-actions > * {
+    min-height: 44px;
+    gap: 5px;
+  }
+  button {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 620px) {
+  .post-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  .post-actions > * {
+    font-size: 13px;
+  }
+  .post-actions > button {
+    padding-inline: 0;
   }
 }
 </style>
